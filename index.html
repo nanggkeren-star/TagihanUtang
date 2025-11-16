@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pencatatan Utang — Pribadi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>📘 Pencatatan Utang (Pribadi)</h1>
+      <div class="summary">
+        <div>Total: <span id="sumTotal">Rp0</span></div>
+        <div>Belum Lunas: <span id="sumUnpaid">0</span></div>
+        <div>Lunas: <span id="sumPaid">0</span></div>
+      </div>
+    </header>
+<select id="themeSelector" style="padding:6px 10px;border-radius:8px;border:1px solid #ccc;">
+  <option value="terang">🌤️ Terang</option>
+  <option value="gelap">🌙 Gelap</option>
+  <option value="pastel">🩷 Pastel</option>
+  <option value="mint">🌿 Mint</option>
+  <option value="candy">🍭 Candy</option>
+  <option value="sunset">🌅 Sunset</option>
+  <option value="frost">🧊 Frost</option>
+  <option value="sakura">🌸 Sakura</option>
+  <option value="retro">🎮 Retro</option>
+</select>
+
+    <main>
+      <div class="controls">
+        <button id="btnAdd">+ Tambah Utang</button>
+        <input id="q" placeholder="Cari nama..." />
+      </div>
+
+      <table id="table">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Jumlah</th>
+            <th>Jatuh Tempo</th>
+            <th>Status</th>
+            <th>Tanggal Pelunasan</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Modal Form -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modalTitle">Tambah Utang</h2>
+      <form id="form">
+        <input type="hidden" id="id" />
+
+        <label>Nama</label>
+        <input id="name" required />
+
+        <label>Jumlah (angka)</label>
+        <input id="amount" type="number" min="0" required />
+
+        <label>Tanggal Jatuh Tempo</label>
+        <input id="dueDate" type="date" required />
+
+        <label>Status</label>
+        <select id="status">
+          <option value="belum">Belum Lunas</option>
+          <option value="lunas">Lunas</option>
+        </select>
+
+        <div id="paidWrap" class="hidden">
+          <label>Tanggal Pelunasan</label>
+          <input id="paidDate" type="date" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" id="save">Simpan</button>
+          <button type="button" id="cancel">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- libs -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>

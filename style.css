@@ -1,0 +1,179 @@
+:root{
+  --bg:#f6f9ff;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --ok:#16a34a;
+  --danger:#e11d48;
+  --text:#0f172a; /* warna teks utama */
+  --text-light:#f8fafc; /* untuk tema gelap */
+}
+/* === Tema Gelap === */
+body[data-theme="gelap"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --accent: #3b82f6;
+  --muted: #cbd5e1;
+  --ok: #22c55e;
+  --danger: #f43f5e;
+  color: #f8fafc;
+}
+
+/* supaya teks di tabel & header ikut terang */
+body[data-theme="gelap"] thead th {
+  background: #334155;
+  color: #f1f5f9;
+}
+
+body[data-theme="gelap"] .summary div {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+body[data-theme="gelap"] .controls input {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+body[data-theme="gelap"] table {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+body[data-theme="gelap"] .actions button {
+  background: #334155;
+  color: #f8fafc;
+}
+/* Styling dropdown tema biar ikut tema aktif */
+#themeSelector {
+  background: var(--card);
+  color: inherit;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Dropdown saat hover */
+#themeSelector:hover {
+  border-color: var(--accent);
+}
+
+/* Saat tema gelap */
+body[data-theme="gelap"] #themeSelector {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+/* Dropdown menu bawaan (opsi yang muncul) */
+body[data-theme="gelap"] select option {
+  background: #1e293b;
+  color: #f8fafc;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+body{margin:0;background:var(--bg);color:var(--text);padding:18px;transition:background .4s,color .4s;}
+.app{max-width:980px;margin:0 auto;}
+header{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+h1{margin:0;font-size:20px;}
+.summary{display:flex;gap:12px;}
+.summary div{background:var(--card);padding:10px;border-radius:8px;box-shadow:0 1px 4px rgba(2,6,23,0.06);flex:1;text-align:center;}
+.summary div, .controls button, .modal-card, table, th, td, input, select, label {
+  color: var(--text);
+  transition: background .4s, color .4s, border .4s;
+}
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:12px;}
+.controls button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;}
+.summary div, .controls button, .modal-card, table, th, td, input, select, label {
+  color: var(--text);
+  transition: background .4s, color .4s, border .4s;
+}
+.controls input{flex:1;padding:8px;border-radius:8px;border:1px solid #e6eefc;}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(2,6,23,0.04);}
+thead th{background:#f1f7ff;padding:10px;text-align:left;font-weight:700;}
+tbody td{padding:10px;border-top:1px solid #f1f5f9;}
+.badge{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;}
+.badge.unpaid{background:#fff6f6;color:var(--danger);border:1px solid rgba(255, 255, 255, 0.08);}
+.badge.paid{background:#f6fffb;color:var(--ok);border:1px solid rgba(22,163,74,0.08);}
+.actions button{margin-right:6px;padding:6px 8px;border-radius:6px;border:none;cursor:pointer;}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.45);z-index:50;}
+.summary div, .controls button, .modal-card, table, th, td, input, select, label {
+  color: var(--text);
+  transition: background .4s, color .4s, border .4s;
+}
+.hidden{display:none;}
+.modal-card{background:var(--card);padding:18px;border-radius:12px;width:360px;box-shadow:0 10px 30px rgba(2,6,23,0.15);}
+.modal-card h2{margin:0 0 12px 0;}
+.modal-card label{display:block;margin-top:8px;font-size:13px;color:var(--muted);}
+.modal-card input, .modal-card select{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #e6eefc;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;}
+#save{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;}
+#cancel{background:#eee;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;}
+
+@media(max-width:640px){
+  .summary{flex-direction:column;}
+  .modal-card{width:92%;}
+}
+thead th {
+  background: var(--accent);
+  color: #fff;
+}
+/* === Perbaikan Warna Agar Semua Tema Sinkron === */
+body[data-theme="gelap"],
+body[data-theme="pastel"],
+body[data-theme="mint"],
+body[data-theme="candy"],
+body[data-theme="sunset"],
+body[data-theme="frost"],
+body[data-theme="sakura"],
+body[data-theme="retro"] {
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Semua elemen penting ikut ganti warna */
+body[data-theme] .summary div,
+body[data-theme] th,
+body[data-theme] td,
+body[data-theme] label,
+body[data-theme] input,
+body[data-theme] select,
+body[data-theme] button {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--border, #e5e7eb);
+  transition: background 0.4s, color 0.4s, border 0.4s;
+}
+
+/* Header tabel tetap sedikit kontras */
+body[data-theme] thead th {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Hover efek biar lembut */
+.actions button:hover,
+.controls button:hover {
+  filter: brightness(1.1);
+}
+
+/* Efek transisi global */
+:root, body, .summary div, table, .modal-card {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+/* ✨ Efek transisi lembut antar tema */
+body {
+  transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+.summary div,
+.controls button,
+.controls input,
+.modal-card,
+table,
+.badge {
+  transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+}
